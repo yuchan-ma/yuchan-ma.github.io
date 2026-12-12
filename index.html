@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yuchan Ma 马羽婵 · Applied Psychology</title>
+<meta name="description" content="Yuchan Ma studies applied psychology at Nantong University. Research interests include interoception, emotion and moral decision-making.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header>
+  <h1>Yuchan <strong>Ma</strong> <span lang="zh-Hans">马羽婵</span></h1>
+  <div class="ipa" title="Mandarin pronunciation of 马羽婵 (Mǎ Yǔchán), in IPA">[ma˧˥ y˨˩ ʈ͡ʂʰan˧˥]</div>
+  <img class="avatar" src="assets/avatar.png" width="928" height="928" alt="A plush toy wearing a nightcap with a golden star">
+  <p>Applied Psychology<br>School of Education Sciences<br>Nantong University</p>
+  <div class="contact"><a href="mailto:2870180071@qq.com">Email</a> · <a href="assets/Yuchan_Ma_CV.pdf">Curriculum vitae</a></div>
+  <nav aria-label="On this page">
+    <a href="#about" aria-current="location">About me</a>
+    <a href="#research">Research</a>
+    <a href="#manuscript">Manuscript</a>
+    <a href="#education">Education</a>
+    <a href="#experience">Practical experience</a>
+  </nav>
+</header>
+<main>
+<section id="about">
+  <h2>About me</h2>
+  <p>I’m an undergraduate studying applied psychology at Nantong University in China. I’m interested in how we sense signals from inside our bodies, a process called <em>interoception</em>, and how those signals shape emotions and decisions.</p>
+  <p>My current research asks whether paying attention to your heartbeat changes the choices you make in a moral dilemma. Does it matter if the person at risk is a close friend or a stranger?</p>
+  <p>I’m also interested in using EEG and computational modeling to study the relationship between bodily signals and behavior.</p>
+</section>
+<section id="research">
+  <h2>Research</h2>
+  <article>
+    <h3>Interoceptive priming and moral decision-making</h3>
+    <div class="meta">Supervised by Lele Chen · 2026–present</div>
+    <p>I helped design a within-subjects experiment comparing decisions about close friends and strangers. I revised scenarios involving direct and indirect harm and checked PsychoPy response logs and fingertip pulse recordings during pilot testing.</p>
+  </article>
+  <article>
+    <h3>Vagus nerve stimulation and cardiac interoception</h3>
+    <div class="meta">Research support · Nantong Psychological Counselling Centre</div>
+    <p>I helped design a study using a heart rate discrimination task to examine whether vagus nerve stimulation changes how accurately people with depression or anxiety perceive their heartbeat.</p>
+  </article>
+  <article>
+    <h3>Visual working memory and change detection</h3>
+    <div class="meta">Course project · 2026</div>
+    <p>I programmed a change detection task in E-Prime and tested 15 participants. I used repeated-measures ANOVA to compare accuracy and response times across different numbers of items and two retention intervals, 900 and 3,000 milliseconds.</p>
+  </article>
+  <article>
+    <h3>EEG microstates and brain stimulation</h3>
+    <div class="meta">Research support · August–October 2024</div>
+    <p>I checked study materials for completeness and consistency in a project examining changes in EEG microstates after high-definition transcranial direct current stimulation (HD-tDCS).</p>
+  </article>
+  <article>
+    <h3>Interoception and social-emotional competence in adolescents</h3>
+    <div class="meta">Research support · Joined September 2023</div>
+    <p>I organized the final study materials for a project investigating how emotion regulation links adolescents’ awareness of bodily signals to their social-emotional competence.</p>
+  </article>
+</section>
+<section id="manuscript">
+  <h2>Manuscript in preparation</h2>
+  <p><strong>Ma, Y.</strong>, Chen, L., and collaborators. <em>Does self-relevance modulate the effect of cardiac interoceptive priming on moral decision-making?</em></p>
+</section>
+<section id="education">
+  <h2>Education</h2>
+  <h3>Nantong University</h3>
+  <div class="meta">September 2023–June 2027 (expected)</div>
+  <p>Bachelor’s degree in Applied Psychology, School of Education Sciences</p>
+  <p>Outstanding Student Award (Third-Class Scholarship), 2024–2025 and 2025–2026.</p>
+</section>
+<section id="experience">
+  <h2>Practical experience</h2>
+  <article>
+    <h3>Nantong Maternal and Child Health Hospital</h3>
+    <div class="meta">Psychology intern · August–October 2026</div>
+    <p>In the Department of Child Mental Health, I administered the Wechsler Intelligence Scale for Children under clinical supervision and helped select attention training tasks.</p>
+  </article>
+  <article>
+    <h3>Nantong Beicheng Middle School</h3>
+    <div class="meta">School psychology practicum · May 2026</div>
+    <p>I helped train student representatives in grades 7–9 to lead activities at the school’s mental health fair.</p>
+  </article>
+</section>
+<footer><a href="mailto:2870180071@qq.com">2870180071@qq.com</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+const links = Array.from(document.querySelectorAll('nav a'));
+const sections = links.map(a => document.querySelector(a.hash));
+function highlight() {
+  let current = 0;
+  sections.forEach((section, i) => {
+    if (section.getBoundingClientRect().top <= 100) current = i;
+  });
+  if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    const target = links.findIndex(a => a.hash === location.hash);
+    current = target >= 0 && sections[target].getBoundingClientRect().top >= 20
+      ? target : links.length - 1;
+  }
+  links.forEach((link, i) => {
+    if (i === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll', highlight, {passive:true});
+addEventListener('resize', highlight);
+addEventListener('hashchange', highlight);
+highlight();
+</script>
+</body>
+</html>
