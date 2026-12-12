@@ -44,3 +44,15 @@ h1 span{font:400 22px/1.2 "Songti SC",SimSun,"Noto Serif CJK SC",serif;letter-sp
 .ipa{font:16px/1.45 "Times New Roman","Arial Unicode MS",serif;color:#555;margin-bottom:16px}
 @media(min-width:731px) and (max-width:900px){h1{font-size:28px}h1 span{font-size:20px}}
 @media(min-width:731px) and (max-height:720px){nav{margin-top:16px}header{top:15px}.avatar{width:clamp(80px,calc(100vh - 490px),176px)}}
+main{min-width:0}
+.gallery{margin:14px 0 32px}
+.thumbs{display:flex;gap:12px;margin-bottom:16px}
+.thumbs button{flex:1;min-width:0;background:white;padding:5px;border:1px solid var(--line);cursor:pointer}
+.thumbs img{display:block;width:100%;height:clamp(42px,7vw,68px);object-fit:contain}
+.thumbs button:hover,.thumbs button[aria-pressed=true]{border-color:var(--red)}
+.slides{display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4689/3338}
+.slides::-webkit-scrollbar{display:none}
+.slides a{flex:0 0 100%;scroll-snap-align:start;cursor:zoom-in}
+.slides img{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){.slides{scroll-behavior:smooth}}
+@media print{.thumbs{display:none}.slides{display:block;overflow:visible;aspect-ratio:auto!important}}
